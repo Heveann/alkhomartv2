@@ -51,4 +51,9 @@ class Product extends Model
     {
         return $this->hasMany(ProductImage::class)->orderBy('order');
     }
+
+    public function reviews()
+    {
+        return $this->hasMany(ProductReview::class);
+    }
 }

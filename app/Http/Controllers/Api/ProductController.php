@@ -12,7 +12,9 @@ class ProductController extends Controller
     {
         // Get active products with stock > 0 if needed, or all. We return all for catalog.
         // Assuming products table has deleted_at or similar. If not, just all.
-        $query = Product::with('category');
+        $query = Product::with('category')
+            ->withAvg('reviews', 'rating')
+            ->withCount('reviews');
         
         // Optional category filter
         if ($request->has('category_id')) {
@@ -34,7 +36,13 @@ class ProductController extends Controller
 
     public function show($id)
     {
-        $product = Product::with('category')->find($id);
+        $product = Product::with([
+            'category',
+            'reviews' => fn ($query) => $query->with('user:id,name')->latest(),
+        ])
+            ->withAvg('reviews', 'rating')
+            ->withCount('reviews')
+            ->find($id);
 
         if (!$product) {
             return response()->json([

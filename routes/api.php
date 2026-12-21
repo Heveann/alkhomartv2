@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\BannerController;
 use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\ProductReviewController;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,6 +27,7 @@ Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
 Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 Route::get('/products', [ProductController::class, 'index']);
 Route::get('/products/{id}', [ProductController::class, 'show']);
+Route::get('/products/{productId}/reviews', [ProductReviewController::class, 'index']);
 Route::get('/banners', [BannerController::class, 'index']);
 
 // Protected routes
@@ -43,6 +45,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/notifications', [NotificationController::class, 'index']);
     Route::patch('/notifications/read-all', [NotificationController::class, 'markAllAsRead']);
     Route::patch('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);
+
+    // Rating & Ulasan Produk
+    Route::post('/products/{productId}/reviews', [ProductReviewController::class, 'store']);
+    Route::get('/my-reviews', [ProductReviewController::class, 'myReviews']);
+    Route::put('/reviews/{id}', [ProductReviewController::class, 'update']);
+    Route::delete('/reviews/{id}', [ProductReviewController::class, 'destroy']);
 });
 
 // Admin Routes

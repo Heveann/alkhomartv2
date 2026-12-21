@@ -17,7 +17,7 @@ class OrderController extends Controller
     {
         // Get orders for the logged-in user
         $orders = Order::where('user_id', $request->user()->id)
-            ->with('items.product') // Assuming relationship exists, if not we just return orders
+            ->with(['items.product', 'reviews'])
             ->orderBy('created_at', 'desc')
             ->get();
 
@@ -132,7 +132,7 @@ class OrderController extends Controller
         // Return order with items
         // Since we don't know exact relationship name, we'll try to load it or just return order
         try {
-            $order->load('items');
+            $order->load(['items.product', 'reviews']);
         } catch (\Exception $e) {
             // Ignore if relationship method not named 'items'
         }

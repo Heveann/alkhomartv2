@@ -38,6 +38,11 @@ class Order extends Model
         return $this->hasMany(OrderItem::class);
     }
 
+    public function reviews()
+    {
+        return $this->hasMany(ProductReview::class);
+    }
+
     public static function generateKode(): string
     {
         return 'TRX-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -6));
